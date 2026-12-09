@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@import "@fontsource/pinyon-script/400.css";
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/400-italic.css";
+@import "@fontsource/lora/400.css";
+@import "@fontsource/lora/500.css";
+@import "@fontsource/lora/400-italic.css";
+
+@layer base {
+  :root {
+    --color-oxblood: #2a060d;
+    --color-burgundy: #5c1426;
+    --color-ivory: #f4efe6;
+    --color-warm-white: #faf7f1;
+    --color-gold: #c9a87c;
+    --color-pewter: #a9a39b;
+
+    --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+    --font-script: "Pinyon Script", Georgia, serif;
+    --font-display: "Cormorant Garamond", Georgia, serif;
+    --font-body: "Lora", Georgia, serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #faf7f1;
+    color: #2a060d;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #faf7f1;
+    color: #2a060d;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Unified Warm Brown-Ivory Sepia Photo Treatment (Zero Green Cast) */
+.mvite-sepia-photo {
+  filter: grayscale(100%) sepia(40%) contrast(1.05) brightness(0.96) hue-rotate(-14deg);
+}
+
+/* Subtle photographic paper & film grain (GPU friendly) */
+.mvite-film-grain {
+  background-image: radial-gradient(rgba(42, 6, 13, 0.1) 0.5px, transparent 0.5px);
+  background-size: 6px 6px;
+}
+
+/* Luminous warm-white / ivory cotton stationery canvas */
+.mvite-paper-surface {
+  background-color: #faf7f1;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.9), transparent 58%),
+    radial-gradient(circle at 80% 80%, rgba(201, 168, 124, 0.08), transparent 55%);
+}
+
+/* Deep burgundy velvet surface with oxblood depth */
+.mvite-velvet-surface {
+  background-color: #2a060d;
+  background-image:
+    radial-gradient(ellipse at 50% 35%, rgba(92, 20, 38, 0.55) 0%, rgba(42, 6, 13, 0.95) 72%, #2a060d 100%);
+}
+
+/* Smooth GPU-composited silk highlight drift */
+@keyframes silkBreathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(0, -2px, 0) scale(1.012);
+    opacity: 0.85;
+  }
+}
+
+.mvite-silk-shimmer {
+  animation: silkBreathe 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mvite-silk-shimmer {
+    animation: none;
+  }
+}
+
+/* Unified premium details */
+html { overscroll-behavior-y: none; }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #1a0308; }
+::-webkit-scrollbar-thumb { background: #5c1426; border-radius: 8px; }
+:focus-visible { outline: 1px solid #c9a87c; outline-offset: 3px; }
+button, a { -webkit-tap-highlight-color: transparent; }
